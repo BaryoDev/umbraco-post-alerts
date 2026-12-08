@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk.Razor">
   <PropertyGroup>
     <PackageId>BaryoDev.Umbraco.PostAlerts</PackageId>
-    <Version>0.1.0</Version>
+    <Version>0.2.0</Version>
     <Authors>BaryoDev</Authors>
     <Description>New-post alerts for Umbraco 17. Readers get a weekly email digest after double opt-in, or a browser push when a post is first published. Works without JavaScript for email.</Description>
     <PackageTags>umbraco umbraco-marketplace newsletter digest web-push notifications blog</PackageTags>

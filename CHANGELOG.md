@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.2.0
 
 - The post alerts dashboard uses Umbraco's own UI elements and follows the backoffice theme, including dark and high contrast.
 - A digest run where every send fails (SMTP down) is marked failed and its period is retried on the next tick. Partly failed runs still count as sent.
