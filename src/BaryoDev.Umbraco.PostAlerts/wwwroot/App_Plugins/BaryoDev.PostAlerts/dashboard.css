@@ -1,0 +1,16 @@
+.bdpa { padding: var(--uui-size-layout-1); display: grid; gap: var(--uui-size-space-5); font-family: var(--uui-font-family); color: var(--uui-color-text); box-sizing: border-box; }
+.bdpa * { box-sizing: border-box; }
+.bdpa-head { display: flex; align-items: center; gap: var(--uui-size-space-5); }
+.bdpa-head svg { height: 28px; display: block; }
+.bdpa-title { margin: 0; font-size: var(--uui-type-h4-size); }
+.bdpa-note { margin: 0; color: var(--uui-color-text-alt); font-size: var(--uui-type-small-size); }
+.bdpa-note uui-loader { margin-right: var(--uui-size-space-2); }
+.bdpa-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: var(--uui-size-space-5); }
+.bdpa-num { font-size: var(--uui-type-h3-size); font-weight: 700; overflow-wrap: anywhere; }
+.bdpa-msg { padding: var(--uui-size-space-3) var(--uui-size-space-4); background: var(--uui-color-surface); border: 1px solid var(--uui-color-border); border-radius: var(--uui-border-radius); }
+.bdpa-msg p { margin: 0; }
+.bdpa-msg ul { margin: var(--uui-size-space-2) 0 0; padding-left: var(--uui-size-layout-1); }
+.bdpa-msg--danger { border-color: var(--uui-color-danger-standalone); color: var(--uui-color-danger-standalone); }
+.bdpa-msg--warning { border-color: var(--uui-color-warning-standalone); color: var(--uui-color-warning-standalone); }
+.bdpa-msg--positive { border-color: var(--uui-color-positive-standalone); color: var(--uui-color-positive-standalone); }
+.bdpa-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--uui-size-space-3); }

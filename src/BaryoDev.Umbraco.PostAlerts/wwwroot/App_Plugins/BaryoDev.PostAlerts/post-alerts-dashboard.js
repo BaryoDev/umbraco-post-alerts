@@ -1,6 +1,8 @@
 // Plain custom element with no build step, same approach as the Comments dashboard.
 const API = "/umbraco/management/api/v1/post-alerts";
 const BASE = "/App_Plugins/BaryoDev.PostAlerts";
+const V = new URL(import.meta.url).search;
+const LOGO = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 134 32" role="img" aria-label="baryo.dev"><rect x="0" y="0" width="32" height="32" rx="8" fill="#0b7a55"/><path d="M9 8v16h7a5 5 0 0 0 0-10h-3" fill="none" stroke="#fbf7ee" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="9" r="2.4" fill="#ffcd3c"/><text x="40" y="22" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="18" font-weight="700" fill="currentColor">baryo.dev</text></svg>`;
 
 const Base = await import("@umbraco-cms/backoffice/element-api")
   .then(({ UmbElementMixin }) => UmbElementMixin(HTMLElement))
@@ -85,25 +87,21 @@ class PostAlertsDashboard extends Base {
     const d = this.#data;
     const when = (v) => (v ? new Date(v).toLocaleString() : "Not yet");
     const stat = (label, value, sub = "") => `
-      <div class="bdpa-stat">
-        <p class="bdpa-stat__label">${esc(label)}</p>
-        <p class="bdpa-stat__value">${esc(value)}</p>
-        ${sub ? `<p class="bdpa-stat__sub">${esc(sub)}</p>` : ""}
-      </div>`;
+      <uui-box headline="${esc(label)}">
+        <div class="bdpa-num">${esc(value)}</div>
+        ${sub ? `<p class="bdpa-note">${esc(sub)}</p>` : ""}
+      </uui-box>`;
     const problems = (title, list) => list?.length
-      ? `<p class="bdpa-err">${esc(title)}<ul class="bdpa-problems">${list.map((p) => `<li>${esc(p)}</li>`).join("")}</ul></p>`
+      ? `<div class="bdpa-msg bdpa-msg--warning"><p>${esc(title)}</p><ul>${list.map((p) => `<li>${esc(p)}</li>`).join("")}</ul></div>`
       : "";
     this.innerHTML = `
-      <link rel="stylesheet" href="${BASE}/brand.css" />
-      <div class="bdpa-admin">
-        <div class="bdpa-admin__head">
-          <img src="${BASE}/logo.svg" alt="baryo.dev" />
-          <span>Post alerts</span>
-        </div>
-        ${this.#error ? `<p class="bdpa-err">${esc(this.#error)}</p>` : ""}
-        ${this.#notice ? `<p class="bdpa-ok" role="status">${esc(this.#notice)}</p>` : ""}
+      <link rel="stylesheet" href="${BASE}/dashboard.css${V}" />
+      <div class="bdpa">
+        <div class="bdpa-head">${LOGO}<h1 class="bdpa-title">Post alerts</h1></div>
+        ${this.#error ? `<div class="bdpa-msg bdpa-msg--danger" role="alert">${esc(this.#error)}</div>` : ""}
+        ${this.#notice ? `<div class="bdpa-msg bdpa-msg--positive" role="status">${esc(this.#notice)}</div>` : ""}
         ${d ? `
-          <div class="bdpa-stats">
+          <div class="bdpa-cards">
             ${stat("Email subscribers", d.confirmedSubscribers, `${d.pendingSubscribers} waiting to confirm`)}
             ${stat("Browser push", d.pushSubscriptions, d.pushReady ? "Push is on" : "Push is off")}
             ${stat("Last digest", d.lastDigest ? when(d.lastDigest.completedUtc ?? d.lastDigest.periodEndUtc) : "Not yet",
@@ -112,10 +110,10 @@ class PostAlertsDashboard extends Base {
           </div>
           ${d.emailReady ? "" : problems("Email digest is off:", d.emailProblems)}
           ${d.pushReady ? "" : problems("Browser push is off:", d.pushProblems)}
-        ` : `<p class="bdpa-note">${this.#busy ? "Loading." : ""}</p>`}
+        ` : (this.#busy ? `<p class="bdpa-note"><uui-loader></uui-loader> Loading.</p>` : "")}
         <div class="bdpa-actions">
-          <button class="bdpa-btn primary" data-test ${this.#busy || !d?.emailReady ? "disabled" : ""}>Send test digest to me</button>
-          <button class="bdpa-btn" data-refresh ${this.#busy ? "disabled" : ""}>Refresh</button>
+          <uui-button look="primary" color="positive" label="Send test digest to me" data-test ${this.#busy || !d?.emailReady ? "disabled" : ""}>Send test digest to me</uui-button>
+          <uui-button look="secondary" label="Refresh" data-refresh ${this.#busy ? "disabled" : ""}>Refresh</uui-button>
         </div>
         <p class="bdpa-note">The test email goes to your own backoffice address. It does not count as a digest run.</p>
       </div>`;

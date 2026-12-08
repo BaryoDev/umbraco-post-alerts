@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- The post alerts dashboard uses Umbraco's own UI elements and follows the backoffice theme, including dark and high contrast.
 - A digest run where every send fails (SMTP down) is marked failed and its period is retried on the next tick. Partly failed runs still count as sent.
 - Subscribe queues the confirmation email, so a new, pending and confirmed address get the same reply in the same time.
 - Push subscribe checks that the key is a point on the P-256 curve. A subscription whose key throws a cryptographic error is deleted on the next send. Existing databases get a `Status` column on the pushed-post table.
