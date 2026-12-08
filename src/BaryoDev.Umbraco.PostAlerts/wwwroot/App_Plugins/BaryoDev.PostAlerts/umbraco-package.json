@@ -8,7 +8,7 @@
       "type": "dashboard",
       "alias": "BaryoDev.PostAlerts.Dashboard",
       "name": "Post alerts",
-      "element": "/App_Plugins/BaryoDev.PostAlerts/post-alerts-dashboard.js",
+      "element": "/App_Plugins/BaryoDev.PostAlerts/post-alerts-dashboard.js?v=0.1.0",
       "weight": -10,
       "meta": {
         "label": "Post alerts",
