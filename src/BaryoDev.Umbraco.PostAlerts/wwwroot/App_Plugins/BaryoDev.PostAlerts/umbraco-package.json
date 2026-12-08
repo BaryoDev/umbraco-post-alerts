@@ -1,14 +1,14 @@
 {
   "$schema": "../../umbraco-package-schema.json",
   "name": "BaryoDev.Umbraco.PostAlerts",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "allowTelemetry": false,
   "extensions": [
     {
       "type": "dashboard",
       "alias": "BaryoDev.PostAlerts.Dashboard",
       "name": "Post alerts",
-      "element": "/App_Plugins/BaryoDev.PostAlerts/post-alerts-dashboard.js?v=0.1.0",
+      "element": "/App_Plugins/BaryoDev.PostAlerts/post-alerts-dashboard.js?v=0.2.0",
       "weight": -10,
       "meta": {
         "label": "Post alerts",
